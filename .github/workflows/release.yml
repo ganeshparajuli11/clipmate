@@ -29,6 +29,9 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Run checks
+        run: Tests/run.sh
+
       - name: Build (universal, ad-hoc signed)
         run: |
           set -o pipefail
