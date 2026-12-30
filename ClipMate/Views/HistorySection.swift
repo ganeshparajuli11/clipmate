@@ -43,7 +43,7 @@ struct HistorySection: View {
                         }
                     }
                     if clip.kind == .text {
-                        copyAsMenu(for: clip.text)
+                        copyAsMenu(for: clip)
                     }
                     if clip.kind == .files, !clip.existingURLs.isEmpty {
                         Button("Show in Finder") {
@@ -62,13 +62,13 @@ struct HistorySection: View {
     /// "Copy As" for text clips. The changed text is copied as a new clip, so the
     /// original stays in the history.
     @ViewBuilder
-    private func copyAsMenu(for text: String) -> some View {
-        let transforms = TextTransform.available(for: text)
+    private func copyAsMenu(for clip: Clip) -> some View {
+        let transforms = TextTransform.available(for: clip.text)
         if !transforms.isEmpty {
             Menu("Copy As") {
                 ForEach(transforms) { transform in
                     Button(transform.label) {
-                        clipboard.copy(text: transform.apply(to: text))
+                        clipboard.copy(transform, of: clip)
                     }
                 }
             }

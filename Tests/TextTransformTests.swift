@@ -21,6 +21,7 @@ struct TextTransformTests {
         expect(link.apply(to: "https://example.com/?UTM_Medium=mail"), "https://example.com/")
         expect(link.apply(to: "https://example.com/s?q=a%20b%26c&gclid=1"),
                "https://example.com/s?q=a%20b%26c")
+        expect(link.apply(to: "https://example.com/?utm%5Fsource=mail&id=7"), "https://example.com/?id=7")
         expect(link.apply(to: "  https://example.com/?igsh=1\n"), "https://example.com/")
 
         // Anything that isn't one tracked web link is left alone.

@@ -79,7 +79,7 @@ enum TextTransform: String, CaseIterable, Identifiable {
               // The percent-encoded form keeps the remaining values exactly as they were.
               let items = components.percentEncodedQueryItems else { return text }
 
-        let kept = items.filter { !isTracking($0.name) }
+        let kept = items.filter { !isTracking($0.name.removingPercentEncoding ?? $0.name) }
         guard kept.count < items.count else { return text }
 
         components.percentEncodedQueryItems = kept.isEmpty ? nil : kept
