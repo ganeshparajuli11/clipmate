@@ -199,6 +199,15 @@ final class ClipboardManager: ObservableObject {
         record(Clip(text: text))
     }
 
+    /// Copies a changed version of a text clip and keeps the original just below it.
+    ///
+    /// The original is promoted first: if it were the oldest clip in a full history,
+    /// inserting the new one would push it out.
+    func copy(_ transform: TextTransform, of clip: Clip) {
+        record(clip)
+        copy(text: transform.apply(to: clip.text))
+    }
+
     // MARK: - Text extraction (OCR)
 
     /// Recognises the text in an image and puts it on the clipboard as plain text,

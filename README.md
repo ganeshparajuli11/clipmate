@@ -16,6 +16,7 @@ A tiny macOS menu bar app for the things you paste all day: pinned texts, recent
 - **Clipboard history** — the last 10 clips (configurable, 3–12), newest first. Text, files, images and your own screenshots all land in one list. Click any entry to put it back on the clipboard.
 - **Files as well as text** — copy files or folders in Finder and they land in the history with their real Finder icons. Click one to put it back on the clipboard, then **⌘V to copy** or **⌥⌘V to move** it wherever you are.
 - **Images too** — copy a screenshot or an image from any app and it's kept as a thumbnail. Re-copying publishes both PNG and TIFF, so it pastes into browsers, chat apps, Preview and Finder alike.
+- **Copy As** — right-click a text clip to copy a link without its tracking parameters, or the text trimmed, on a single line, in UPPERCASE, lowercase or Title Case. The original clip stays in the list.
 - **Drag any row out** — drop a clip straight into another app. Files and images carry their file URL, so a drop into Finder produces a real file.
 - **Catches cuts too** — ClipMate watches the pasteboard, so ⌘X is captured exactly like ⌘C, from any app.
 - **Optional Windows-style cut in Finder** — turn on one setting and ⌘X cuts files, ⌘V moves them. Off by default; it's the only feature that asks for Accessibility.
@@ -150,7 +151,7 @@ No iCloud sync, no accounts, no telemetry, no auto-updater. One third-party depe
 
 ## Contributing
 
-Issues and pull requests are welcome — especially bug reports, design tweaks, and accessibility improvements. Please keep the dependency count at one.
+Issues and pull requests are welcome — especially bug reports, design tweaks, and accessibility improvements. Please keep the dependency count at one. Planned features are in [ROADMAP.md](ROADMAP.md); `Tests/run.sh` runs the checks.
 
 ## License
 

@@ -42,6 +42,9 @@ struct HistorySection: View {
                             Task { _ = await clipboard.copyRecognizedText(fromImageAt: source) }
                         }
                     }
+                    if clip.kind == .text {
+                        copyAsMenu(for: clip)
+                    }
                     if clip.kind == .files, !clip.existingURLs.isEmpty {
                         Button("Show in Finder") {
                             NSWorkspace.shared.activateFileViewerSelecting(clip.existingURLs)
@@ -54,6 +57,22 @@ struct HistorySection: View {
             }
         }
         .animation(Theme.subtle, value: clipboard.history)
+    }
+
+    /// "Copy As" for text clips. The changed text is copied as a new clip, so the
+    /// original stays in the history.
+    @ViewBuilder
+    private func copyAsMenu(for clip: Clip) -> some View {
+        let transforms = TextTransform.available(for: clip.text)
+        if !transforms.isEmpty {
+            Menu("Copy As") {
+                ForEach(transforms) { transform in
+                    Button(transform.label) {
+                        clipboard.copy(transform, of: clip)
+                    }
+                }
+            }
+        }
     }
 
     /// The item handed to the system when a row is dragged out of the panel.
